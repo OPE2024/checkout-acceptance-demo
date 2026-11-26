@@ -1,5 +1,7 @@
 # Declines are not dead payments
 
+![Checkout.com acceptance demo](docs/demo.gif)
+
 A working Checkout.com sandbox integration built around one idea: the interesting
 part of a payments integration is not the approval, it is the decline.
 
@@ -85,6 +87,13 @@ one exercises a different branch of the classifier:
 
 Any future expiry, any CVV. One decline is driven by amount rather than card:
 `4242 4242 4242 4242` for `101` minor units.
+
+**Known limitation:** Frames tokens are single use, so clicking "Re-present" in
+the demo UI fails at the gateway with a consumed token. The retry decision, the
+3DS step-up flag, and the parent/child attempt linking are all exercised
+correctly. A production re-presentation uses a stored instrument or a network
+token rather than a fresh tokenization, which is the same reason Network
+Tokenisation is first on the "what I'd build next" list.
 
 To exercise webhooks locally, expose the port (`ngrok http 3000`), then add
 `https://<tunnel>/webhooks/checkout` in Dashboard > Developers > Webhooks,
