@@ -1,0 +1,15 @@
+{
+  "name": "checkout-acceptance-demo",
+  "version": "1.0.0",
+  "description": "Checkout.com demo: tokenization, 3DS, signed webhooks, and a decline classifier that decides whether and how to re-present a payment.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/declines.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

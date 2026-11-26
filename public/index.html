@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Acceptance Rate Demo</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="https://cdn.checkout.com/js/framesv2.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Declines are not dead payments</h1>
+  <p class="sub">
+    A Checkout.com integration that classifies every decline and decides whether,
+    when, and <em>how</em> to re-present it. Built on Frames, the Payments API,
+    3DS, and signed webhooks.
+  </p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Take a payment</h2>
+    <div class="cards-hint">
+      <strong>Sandbox cards:</strong>
+      <button class="chip" data-card="4242424242424242">4242 — approves (10000)</button>
+      <button class="chip" data-card="4539467987109256">4539 — do not honour (20005)</button>
+      <button class="chip" data-card="4544249167673670">4544 — insufficient funds (20051)</button>
+      <button class="chip" data-card="4095254802642505">4095 — issuer timeout (20068)</button>
+      <span class="muted">Any future expiry, any CVV.</span>
+    </div>
+
+    <form id="payment-form">
+      <label>Card</label>
+      <div class="frames-container"><div class="card-frame"></div></div>
+      <div class="row">
+        <div>
+          <label for="amount">Amount (minor units)</label>
+          <input id="amount" type="number" value="2500" />
+        </div>
+        <div>
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option>GBP</option><option>USD</option><option>EUR</option>
+          </select>
+        </div>
+        <div class="checkbox">
+          <label><input type="checkbox" id="threeDs" /> Force 3DS</label>
+        </div>
+      </div>
+      <button id="pay" type="submit" disabled>Pay</button>
+      <p id="status" class="status"></p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>2. What happened, and what to do about it</h2>
+    <div class="stats" id="stats"></div>
+    <div id="attempts" class="attempts"><p class="muted">No attempts yet.</p></div>
+  </section>
+</main>
+
+<footer>
+  <p class="muted">
+    Sandbox only. No card data touches this server: Frames tokenizes in an iframe
+    and the backend only ever sees a <code>tok_</code>.
+  </p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
